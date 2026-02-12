@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চাটাবাজ (Catabaz) | সত্যের সর্বোচ্চ চুষণ কেন্দ্র</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Cinematic Background Elements */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(0, 0, 139, 0.2) 100%),
+                url('https://www.transparenttextures.com/patterns/newspaper.png');
+            z-index: -2;
+            opacity: 0.4;
+        }
+
+        .parliament-bg {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1200px;
+            height: 60vh;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/National_Assembly_of_Bangladesh_01.jpg/1200px-National_Assembly_of_Bangladesh_01.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: bottom;
+            filter: grayscale(100%) brightness(20%) contrast(150%);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .smoke-effect {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, transparent, rgba(0,0,0,0.8));
+            pointer-events: none;
+            z-index: 0; 
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .ticker-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+
+        .spotlight {
+            position: absolute;
+            width: 300px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, transparent 70%);
+            transform: rotate(-20deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gold-text {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-dramatic {
+            background: linear-gradient(to right, #8B0000, #4B0082);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-dramatic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
+        }
+
+        .hashtags span {
+            display: inline-block;
+            margin: 0 10px;
+            color: rgba(255,255,255,0.3);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #8B0000; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <div class="parliament-bg"></div>
+    <div class="smoke-effect"></div>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-card rounded-none border-t-0 border-x-0">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-red-700 rounded-full flex items-center justify-center font-bold text-2xl border-2 border-yellow-500">চ</div>
+            <h1 class="text-2xl font-bold tracking-tighter gold-text">চাটাবাজ</h1>
+        </div>
+        <nav class="hidden md:flex gap-8 font-semibold">
+            <a href="#leadership" class="hover:text-yellow-500 transition">নেতৃত্ব</a>
+            <a href="#complaint" class="hover:text-yellow-500 transition">দুর্নীতি জমা</a>
+            <a href="#poll" class="hover:text-yellow-500 transition">জনতার ভোট</a>
+            <a href="#join" class="hover:text-yellow-500 transition">সদস্য হোন</a>
+        </nav>
+        <!-- Login Button at Right (Fixed) -->
+        <button class="btn-dramatic px-6 py-2 rounded-full text-sm font-bold ml-auto md:ml-0">লগইন</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-20 px-4 text-center overflow-hidden">
+        <div class="spotlight -top-20 -left-20"></div>
+        <div class="spotlight -top-20 -right-20" style="transform: rotate(20deg);"></div>
+
+        <!-- Content Wrapper - Removed delay logic for instant visibility -->
+        <div class="relative z-20 flex flex-col items-center w-full">
+            <div class="hashtags mb-6 opacity-60">
+                <span>#ক্ষমতা</span> <span>#দুর্নীতি</span> <span>#জনগণ</span> <span>#গণতন্ত্র</span>
+            </div>
+
+            <h2 class="text-4xl md:text-7xl font-bold mb-6 leading-tight tracking-tight px-2">
+                আসতে হলে <span class="text-red-600">চুষতে হবে!</span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl px-2">
+                ক্ষমতার স্বাদ নিতে হলে আমাদের ফিল্টার পার হতে হবে!
+            </p>
+            
+            <!-- Added 'hero-card' class to skip animation delay -->
+            <div class="glass-card hero-card p-6 mb-12 max-w-3xl border-l-4 border-yellow-500 mx-auto">
+                <h3 class="text-2xl md:text-3xl font-bold gold-text mb-2">চাটাবাজ পার্টি – সত্যের সর্বোচ্চ চুষণ কেন্দ্র</h3>
+                <p class="text-base md:text-lg italic text-gray-400">"দুর্নীতির মজ্জা থেকে রস বের করাই আমাদের লক্ষ্য!"</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 w-full">
+                <a href="#join" class="btn-dramatic px-8 py-4 rounded-lg font-bold text-lg flex items-center gap-2">
+                    <i data-lucide="user-plus"></i> সদস্য হোন
+                </a>
+                <a href="#complaint" class="bg-gray-800 hover:bg-gray-700 px-8 py-4 rounded-lg font-bold text-lg border border-gray-600 flex items-center gap-2">
+                    <i data-lucide="send"></i> দুর্নীতিবাজ জমা দিন
+                </a>
+                <a href="#poll" class="bg-yellow-600 hover:bg-yellow-500 px-8 py-4 rounded-lg font-bold text-lg flex items-center gap-2">
+                    <i data-lucide="vote"></i> জনতার ভোট দিন
+                </a>
+            </div>
+        </div>
+
+        <!-- Breaking News Ticker -->
+        <div class="absolute bottom-0 w-full bg-red-800 py-3 border-y-2 border-yellow-500 overflow-hidden">
+            <div class="ticker-text font-bold text-lg">
+                ব্রেকিং নিউজ: দুর্নীতিবাজদের জন্য বিশেষ চুষণ ক্যাম্পের উদ্বোধন! ● আমরা চুষি না, আমরা চুষায়! ● জাতীয় চুষণ দিবস শীঘ্রই আসছে! ● দুর্নীতিবাজদের চাপের মাত্রা আকাশচুম্বী! ● ক্ষমতার রস যত ঘন, আমাদের স্ট্র তত শক্ত! ● 
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold gold-text mb-4">আমাদের কাণ্ডারি</h2>
+            <div class="h-1 w-40 bg-red-700 mx-auto"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- President -->
+            <div class="glass-card overflow-hidden group">
+                <div class="h-80 overflow-hidden relative">
+                    <img src="https://i.postimg.cc/ncV1VwrZ/1770871027118.jpg" alt="সভাপতি" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-2xl font-bold gold-text">মহাচুষণ সম্রাট</h3>
+                    <p class="text-red-500 font-bold mb-4">সভাপতি</p>
+                    <p class="text-gray-300">“দুর্নীতির গন্ধ পেলেই উপস্থিত হন। এক চাপে পাঁচ বছরের ফাইল শেষ!”</p>
+                </div>
+            </div>
+
+            <!-- VP -->
+            <div class="glass-card overflow-hidden group">
+                <div class="h-80 overflow-hidden relative">
+                    <img src="https://i.postimg.cc/43R7ymPN/DSC05379.jpg" alt="সহ-সভাপতি" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-2xl font-bold gold-text">চাপ নিয়ন্ত্রণ বিশেষজ্ঞ</h3>
+                    <p class="text-red-500 font-bold mb-4">সহ-সভাপতি</p>
+                    <p class="text-gray-300">“কেউ বেশি ফুলে উঠলে সঙ্গে সঙ্গে প্রেসার অ্যাডজাস্ট করেন।”</p>
+                </div>
+            </div>
+
+            <!-- Org Secretary -->
+            <div class="glass-card overflow-hidden group">
+                <div class="h-80 overflow-hidden relative">
+                    <img src="https://i.postimg.cc/CKKGSZxf/1770872826956.jpg" alt="সাংগঠনিক সম্পাদক" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-2xl font-bold gold-text">মাঠ পর্যায়ের চুষণ পরিচালক</h3>
+                    <p class="text-red-500 font-bold mb-4">সাংগঠনিক সম্পাদক</p>
+                    <p class="text-gray-300">“এলাকাভিত্তিক দুর্নীতি ম্যাপ তৈরি করেন এবং সিস্টেম থেকে রস আহরণ তদারকি করেন।”</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Sections -->
+    <section class="py-20 bg-black/50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+            <!-- Corruption Meter -->
+            <div class="glass-card p-8 flex flex-col justify-center">
+                <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <i data-lucide="gauge" class="text-red-500"></i> লাইভ দুর্নীতি মিটার
+                </h3>
+                <div class="w-full bg-gray-800 h-8 rounded-full overflow-hidden border border-gray-700 relative mb-4">
+                    <div id="meter-bar" class="h-full bg-gradient-to-r from-yellow-500 via-orange-600 to-red-700 w-0 transition-all duration-1000"></div>
+                    <span id="meter-text" class="absolute inset-0 flex items-center justify-center font-bold">চাপের মাত্রা: ০%</span>
+                </div>
+                <p class="text-gray-400 italic">“আমরা ক্ষমতার চর্বি ঝরিয়ে দেব!”</p>
+                
+                <div class="mt-8">
+                    <h4 class="text-xl font-bold mb-4">মুখোশ উন্মোচন (প্যারোডি)</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-gray-900 rounded border border-gray-700 text-center">
+                            <span class="block text-sm text-gray-500">আগে (মুখোশ)</span>
+                            <span class="font-bold">সৎ দেশপ্রেমিক</span>
+                        </div>
+                        <div class="p-4 bg-red-900/30 rounded border border-red-700 text-center">
+                            <span class="block text-sm text-gray-400">পরে (আসল)</span>
+                            <span class="font-bold text-yellow-500">পেশাদার চাটাবাজ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poll Section -->
+            <div id="poll" class="glass-card p-8">
+                <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <i data-lucide="pie-chart" class="text-yellow-500"></i> জনতার ভোট
+                </h3>
+                <p class="text-xl mb-6">“এই সপ্তাহে কাকে চুষা হবে?”</p>
+                <div class="space-y-4">
+                    <button onclick="vote('সাদা মনের চোর')" class="w-full p-4 text-left rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-600 flex justify-between items-center transition">
+                        <span>সাদা মনের চোর</span>
+                        <span class="bg-red-700 px-3 py-1 rounded text-xs">৪২%</span>
+                    </button>
+                    <button onclick="vote('সিজনাল দুর্নীতিবাজ')" class="w-full p-4 text-left rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-600 flex justify-between items-center transition">
+                        <span>সিজনাল দুর্নীতিবাজ</span>
+                        <span class="bg-red-700 px-3 py-1 rounded text-xs">২৮%</span>
+                    </button>
+                    <button onclick="vote('সবজান্তা আমলা')" class="w-full p-4 text-left rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-600 flex justify-between items-center transition">
+                        <span>সবজান্তা আমলা</span>
+                        <span class="bg-red-700 px-3 py-1 rounded text-xs">৩০%</span>
+                    </button>
+                </div>
+                <div id="vote-msg" class="mt-4 text-green-500 font-bold hidden text-center">আপনার মূল্যবান ভোটটি সংগৃহীত হয়েছে!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complaint Form -->
+    <section id="complaint" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto glass-card p-10 border-t-4 border-red-600">
+            <h2 class="text-4xl font-bold text-center mb-2">দুর্নীতি জমা দিন</h2>
+            <p class="text-center text-gray-400 mb-10">আপনার তথ্যের গোপনীয়তা আমাদের 'চুষণ' প্রক্রিয়ার অংশ।</p>
+            
+            <form id="complaintForm" class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block mb-2 font-bold">আপনার নাম</label>
+                    <input type="text" class="w-full bg-black/40 border border-gray-700 rounded p-3 focus:border-red-500 outline-none" placeholder="নাম দিন (অপশনাল)">
+                </div>
+                <div>
+                    <label class="block mb-2 font-bold">অভিযুক্তের নাম</label>
+                    <input type="text" class="w-full bg-black/40 border border-gray-700 rounded p-3 focus:border-red-500 outline-none" required placeholder="কাকে ধরতে হবে?">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block mb-2 font-bold">দুর্নীতির ধরন</label>
+                    <select class="w-full bg-black/40 border border-gray-700 rounded p-3 focus:border-red-500 outline-none">
+                        <option>চাঁদাবাজি (জনস্বাদ সংগ্রহ)</option>
+                        <option>ফাইল চুষণ</option>
+                        <option>টাকা পাচার (ভ্রমণ)</option>
+                        <option>অন্যান্য</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-bold">রসের মাত্রা</label>
+                    <select class="w-full bg-black/40 border border-gray-700 rounded p-3 focus:border-red-500 outline-none">
+                        <option>Low (পাতলা রস)</option>
+                        <option>Medium (ঘন রস)</option>
+                        <option>Heavy (মজ্জার রস)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-bold">প্রমাণ সংযুক্তি</label>
+                    <input type="file" class="w-full bg-black/40 border border-gray-700 rounded p-2 text-sm">
+                </div>
+                <div class="md:col-span-2 text-center mt-4">
+                    <button type="submit" class="btn-dramatic w-full md:w-auto px-12 py-4 rounded-lg font-bold text-xl uppercase tracking-widest">
+                        চুষণ শুরু করুন
+                    </button>
+                </div>
+            </form>
+            <div id="form-success" class="hidden mt-6 p-4 bg-green-900/40 border border-green-500 rounded text-center text-green-300">
+                তথ্য গৃহীত হয়েছে। সিস্টেম এখন রস আহরণ করছে...
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Form -->
+    <section id="join" class="py-20 px-6 bg-gradient-to-b from-transparent to-red-900/20">
+        <div class="max-w-3xl mx-auto glass-card p-10 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"></div>
+            
+            <h2 class="text-4xl font-bold text-center gold-text mb-8">চাটাবাজ দলে যোগ দিন</h2>
+            
+            <form id="memberForm" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" class="w-full bg-black/60 border border-gray-700 rounded p-3 focus:border-yellow-500 outline-none" placeholder="পূর্ণ নাম" required>
+                    <input type="tel" class="w-full bg-black/60 border border-gray-700 rounded p-3 focus:border-yellow-500 outline-none" placeholder="মোবাইল নম্বর" required>
+                </div>
+                <input type="text" class="w-full bg-black/60 border border-gray-700 rounded p-3 focus:border-yellow-500 outline-none" placeholder="এলাকা">
+                <textarea class="w-full bg-black/60 border border-gray-700 rounded p-3 h-32 focus:border-yellow-500 outline-none" placeholder="কেন চুষণ আন্দোলনে যোগ দিতে চান?"></textarea>
+                
+                <div>
+                    <label class="block mb-3 font-bold">আপনি কি চাপ সহ্য করতে পারবেন?</label>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="pressure" class="accent-yellow-500"> অবশ্যই
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="pressure" class="accent-yellow-500"> জন্মগতভাবে পারি
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="pressure" class="accent-yellow-500"> প্রশিক্ষিত চাটাবাজ
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-yellow-600 hover:bg-yellow-500 text-black font-black text-xl rounded shadow-lg transition uppercase tracking-tighter">
+                    আমি প্রস্তুত!
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800 bg-black text-center px-6">
+        <div class="flex justify-center gap-6 mb-8 text-gray-400">
+            <a href="#" class="hover:text-white"><i data-lucide="facebook"></i></a>
+            <a href="#" class="hover:text-white"><i data-lucide="twitter"></i></a>
+            <a href="#" class="hover:text-white"><i data-lucide="youtube"></i></a>
+        </div>
+        <p class="text-sm text-gray-500 max-w-2xl mx-auto italic">
+            “এই ওয়েবসাইট সম্পূর্ণ ব্যঙ্গাত্মক ও বিনোদনমূলক। বাস্তব রাজনীতির সাথে কোন মিল থাকলে সেটি কাকতালীয়… অথবা নাও হতে পারে।”
+        </p>
+        <div class="mt-8 text-xs text-gray-600">
+            &copy; ২০২৫ চাটাবাজ পার্টি লিমিটেড। সর্বস্বত্ব চোষিত।
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Meter Animation
+        const meterBar = document.getElementById('meter-bar');
+        const meterText = document.getElementById('meter-text');
+        
+        function updateMeter() {
+            const level = 78; // Targeted level
+            let current = 0;
+            const interval = setInterval(() => {
+                if(current >= level) {
+                    clearInterval(interval);
+                } else {
+                    current++;
+                    meterBar.style.width = current + '%';
+                    meterText.innerText = `চাপের মাত্রা: ${current}%`;
+                }
+            }, 30);
+        }
+
+        // Form Handling
+        document.getElementById('complaintForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('form-success').classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('form-success').classList.add('hidden');
+            }, 5000);
+        });
+
+        document.getElementById('memberForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "প্রক্রিয়াধীন...";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerText = "অভিনন্দন, আপনি এখন একজন চাটাবাজ!";
+                btn.style.backgroundColor = "#22c55e";
+            }, 2000);
+        });
+
+        function vote(option) {
+            const msg = document.getElementById('vote-msg');
+            msg.innerText = `${option}-কে ভোট দেওয়ার জন্য ধন্যবাদ!`;
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 3000);
+        }
+
+        // Scroll Reveal
+        window.onload = () => {
+            updateMeter();
+            
+            // Subtle Scale In for Cards - Skipping 'hero-card' for instant load
+            const cards = document.querySelectorAll('.glass-card:not(.hero-card)');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.8s ease-out';
+                observer.observe(card);
+            });
+        };
+    </script>
+</body>
+</html>
+
